@@ -1,0 +1,15 @@
+# When a release becomes public, tells the central Registrar. This repo is public, so it runs on GitHub's own machine
+# and never on our build machines (shared-workflows, notify-registrar.yml).
+name: Notify the Registrar
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  notify:
+    uses: ZeeCreations/shared-workflows/.github/workflows/notify-registrar.yml@main
+    with:
+      app: scrapemaster
+      tag: ${{ github.event.release.tag_name }}
+    secrets: inherit
